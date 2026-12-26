@@ -8,10 +8,12 @@ const SkillsSection = () => {
   // Layer 3: 2 images (center top/bottom)
   // Center: 1 hero image
   
-  const gridImages = [...skills, ...skills.slice(0, 2)].map((skill) => ({
+  const gridImages = skills.map((skill) => ({
     src: skill.icon,
     alt: skill.name,
     name: skill.name,
+    Icon: skill.Icon,
+    color: skill.color,
   }));
 
   return (

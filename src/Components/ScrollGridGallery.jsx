@@ -1,10 +1,12 @@
 import { useRef, useEffect } from "react";
 import { animate, scroll } from "motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 const ScrollGridGallery = ({ images, centerImage, title, subtitle }) => {
   const sectionRef = useRef(null);
   const imageRef = useRef(null);
   const layerRefs = useRef([]);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
@@ -67,28 +69,54 @@ const ScrollGridGallery = ({ images, centerImage, title, subtitle }) => {
   const layer3Images = images.slice(12, 14);
 
   const Tile = ({ img }) => (
-    <div className=" flex rounded-2xl border border-neutral-800 bg-neutral-900/70 py-4 shadow-soft items-center justify-center gap-3 text-center">
+    <div className="flex h-full flex-col lg:h-auto lg:flex-row rounded-2xl border border-neutral-800 bg-neutral-900/70 py-4 shadow-soft items-center justify-center gap-3 text-center">
       <span className="flex items-center justify-center rounded-2xl bg-neutral-900 shadow-sm">
-        <img src={img.src} alt={img.name} className="h-20 w-16 object-contain" />
+        {img.Icon ? (
+          <img.Icon aria-hidden="true" className="h-20 w-14" style={{ color: img.color }} />
+        ) : (
+          <img src={img.src} alt={img.name} className="h-20 w-16 object-contain" />
+        )}
       </span>
       <div>
         <p className="text-lg font-semibold text-neutral-100">
           {img.name}
         </p>
-        <p className="text-sm text-neutral-400">
-          Professional
-        </p>
       </div>
     </div>
   );
 
-  console.log(images);
   return (
     <div
       ref={sectionRef}
       className="bg-transparent overflow-clip [--scroll-grid-gap:clamp(10px,7.35vw,80px)]"
     >
-      <section className="min-h-[360vh] w-full">
+      {/* Phones and tablets: grid, tiles pop in one by one on scroll */}
+      <div className="mx-auto max-w-3xl px-6 py-20 lg:hidden">
+        <h2 className="mb-8 text-3xl font-semibold text-neutral-100 md:text-4xl">
+          My Stack
+        </h2>
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+          {images.map((img, idx) => (
+            <motion.div
+              key={img.name}
+              initial={reduceMotion ? false : { opacity: 0, scale: 0.6, y: 50 }}
+              whileInView={{ opacity: 1, scale: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{
+                type: "spring",
+                stiffness: 110,
+                damping: 14,
+                delay: (idx % 2) * 0.12,
+              }}
+            >
+              <Tile img={img} />
+            </motion.div>
+          ))}
+        </div>
+      </div>
+
+      {/* Computers: scroll animation */}
+      <section className="hidden min-h-[360vh] w-full lg:block">
         <div className="min-h-screen w-full flex items-center justify-center sticky top-0 overflow-hidden">
           <div className="grid grid-cols-5 grid-rows-3 w-4/5 gap-5 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 mx-auto max-[600px]:grid-cols-3">
             {/* Layer 1 */}
