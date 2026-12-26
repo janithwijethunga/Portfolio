@@ -12,8 +12,8 @@ import {
   InterestsSection,
   ProjectsSection,
   SkillsSection,
+  ExperienceSection,
 } from "../sections";
-
 
 const Homepage = () => {
   const location = useLocation();
@@ -58,6 +58,7 @@ const Homepage = () => {
       {/* <ScrollProgressBar side="left" orbitRadius={18} turns={10} /> */}
       {/* ✅ green vertical scrollbar */}
       <HeroAboutScroll />
+      <ExperienceSection />
       <SkillsSection />
       <InterestsSection />
       <EducationSection />

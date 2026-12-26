@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import MobileMenu from "./MobileMenu";
-import Button from "../ui/Button";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -12,6 +11,7 @@ const Navbar = () => {
   const navItems = useMemo(
     () => [
       { name: "Home", href: "#home", id: "home" },
+      { name: "Experience", href: "#experience", id: "experience" },
       { name: "My Skills", href: "#skills", id: "skills" },
       { name: "Interests", href: "#interests", id: "interests" },
       { name: "Educations", href: "#education", id: "education" },
@@ -37,15 +37,15 @@ const Navbar = () => {
   return (
     <nav className="fixed top-0 left-0 right-0 z-[9999]">
       <div className="mx-auto w-full">
-        <div className="flex items-center justify-between px-5 py-3 bg-neutral-900/80 backdrop-blur-md">{" "}
+        <div className="flex items-center justify-between px-5 py-3 bg-neutral-900/80 backdrop-blur-md">
+          {" "}
           <Link
             to="/"
             className="text-sm font-semibold uppercase tracking-[0.2em] text-neutral-100"
           >
             Janith Wijethunga
           </Link>
-
-          <div className="hidden items-center gap-6 mr-28 md:flex">
+          <div className="hidden items-center gap-4 md:flex lg:mr-28 lg:gap-6">
             {navItems.map((item) => (
               <div key={item.id}>
                 <button
@@ -58,7 +58,6 @@ const Navbar = () => {
               </div>
             ))}
           </div>
-
           <div className="hidden items-center gap-3 md:flex">
             <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
               <button
@@ -70,7 +69,6 @@ const Navbar = () => {
               </button>
             </motion.div>
           </div>
-
           <button
             type="button"
             onClick={() => setIsOpen((prev) => !prev)}
