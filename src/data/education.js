@@ -3,7 +3,7 @@ export const education = [
     school: "Sri Lanka Institute of Information Technology (SLIIT)",
     program: "BSc (Hons) Information Technology",
     specialization: "Information Technology",
-    date: "2022 June - 2026 September",
+    date: "2022 June - 2026 June",
     logo: "https://res.cloudinary.com/dksfpirc6/image/upload/v1771135530/sliitlogo_fdyhrf.webp",
     image:
       "https://res.cloudinary.com/dksfpirc6/image/upload/v1771135531/sliit_trjatm.webp",

@@ -34,21 +34,19 @@ const AboutSection = ({ aboutImageRef }) => {
           <motion.div variants={fadeUp} className="space-y-6">
             <div className="space-y-5 text-neutral-300">
               <p className="text-base leading-relaxed">
-                I am an undergraduate student pursuing a BSc (Hons) in
-                Information Technology at the Sri Lanka Institute of Information
-                Technology.
+                I&apos;m an Information Technology graduate from the Sri Lanka
+                Institute of Information Technology (SLIIT).
               </p>
 
               <p className="text-base leading-relaxed">
-                Passionate about Fullstack Development and UX/UI Design, I enjoy
-                working in collaborative environments, learning new
-                technologies, and delivering high-quality results.
+                I enjoy building full-stack web applications and designing
+                interfaces that are simple to use. I also built an autonomous
+                farming robot for my final-year research.
               </p>
 
               <p className="text-base leading-relaxed">
-                Driven by challenges, I aim to grow personally and
-                professionally while contributing positively to any team or
-                organization I join.
+                I&apos;m looking for a team where I can keep learning and build
+                useful software.
               </p>
             </div>
 
