@@ -3,7 +3,7 @@ export const education = [
     school: "Sri Lanka Institute of Information Technology (SLIIT)",
     program: "BSc (Hons) Information Technology",
     specialization: "Information Technology",
-    date: "2022 June - 2026 June",
+    date: "June 2022 - June 2026",
     logo: "https://res.cloudinary.com/dksfpirc6/image/upload/v1771135530/sliitlogo_fdyhrf.webp",
     image:
       "https://res.cloudinary.com/dksfpirc6/image/upload/v1771135531/sliit_trjatm.webp",
@@ -49,7 +49,7 @@ export const education = [
       },
     ],
     detail:
-      "Joined SLIIT in June 2022. Graduated in 2026 with a focus on advanced IT topics and a comprehensive Research Project.",
+      "Joined SLIIT in June 2022 and completed the degree in June 2026, with a focus on advanced IT topics and a comprehensive Research Project.",
   },
   {
     school: "Poramadulla Central College, Rikillagaskada",

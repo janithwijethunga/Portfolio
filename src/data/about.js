@@ -1,5 +1,5 @@
 export const aboutContent = {
   headline: "About Me",
-  body: "I am currently pursuing a BSc (Hons) in IT at SLIIT. I love building full-stack products and crafting UI/UX experiences that feel simple and intuitive. I thrive on collaboration, enjoy solving challenges, and aim to deliver work that is both functional and visually refined.",
+  body: "I'm an Information Technology graduate from the Sri Lanka Institute of Information Technology (SLIIT). I enjoy building full-stack web applications and designing interfaces that are simple ato use.",
   cta: "Download My CV",
 };
