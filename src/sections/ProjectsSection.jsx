@@ -5,13 +5,14 @@ import { ReactLenis } from "lenis/react";
 import { PROJECT_CATEGORIES } from "../data/projects";
 import ProjectModal from "./../Components/ui/ProjectModal";
 import SectionHeader from "../Components/ui/SectionHeader";
+import FeaturedProjects from "../Components/ui/FeaturedProjects";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const AdvancedScroll = () => {
   const containerRef = useRef(null);
   const triggerRef = useRef(null);
-  
+
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [activeCategory, setActiveCategory] = useState(null);
 
@@ -52,7 +53,7 @@ const AdvancedScroll = () => {
               end: "right left",
               scrub: true,
             },
-          }
+          },
         );
 
         gsap.fromTo(
@@ -69,7 +70,7 @@ const AdvancedScroll = () => {
               end: "right left",
               scrub: true,
             },
-          }
+          },
         );
       });
     }, containerRef);
@@ -89,17 +90,16 @@ const AdvancedScroll = () => {
         ref={containerRef}
         className="bg-neutral-950 text-white selection:bg-indigo-500 selection:text-white"
       >
+        <FeaturedProjects />
         {/* MASTER SCROLL TIMELINE ARENA */}
         <div
-          id="projects"
           ref={triggerRef}
           className="relative h-screen w-full overflow-hidden"
         >
-          
           {/* TOP MODERN HUD NAVBAR */}
           <div className="absolute top-16 left-8 md:left-16 right-8 md:right-16 flex justify-between items-center z-50 pointer-events-none">
             <h1 className="text-sm font-black uppercase tracking-[0.4em] text-neutral-400">
-              <SectionHeader title="My Projects" />
+              <SectionHeader title="All Projects" />
             </h1>
           </div>
 
@@ -119,7 +119,6 @@ const AdvancedScroll = () => {
 
                 {/* SPLIT INTERACTIVE CANVAS PANEL */}
                 <div className="relative w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center z-10 pt-12">
-                  
                   {/* Left Side: Media Frame */}
                   <div className="lg:col-span-7 w-full h-[280px] sm:h-[450px] rounded-3xl overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.8)] border border-neutral-800/40 group relative">
                     <div className="card-image-layer absolute inset-0 w-full h-full will-change-transform">
@@ -135,7 +134,7 @@ const AdvancedScroll = () => {
                   {/* Right Side: Specifications UI */}
                   <div className="lg:col-span-5 space-y-6 text-left">
                     <div className="space-y-2">
-                      <p 
+                      <p
                         className="text-xs font-mono tracking-[0.3em] uppercase font-bold"
                         style={{ color: category.color || "#6366f1" }}
                       >
@@ -163,19 +162,17 @@ const AdvancedScroll = () => {
                       </button>
                     </div>
                   </div>
-
                 </div>
               </div>
             ))}
           </div>
-
         </div>
 
         {/* POPUP MODAL COMPONENT */}
-        <ProjectModal 
-          isOpen={isModalOpen} 
-          onClose={() => setIsModalOpen(false)} 
-          category={activeCategory} 
+        <ProjectModal
+          isOpen={isModalOpen}
+          onClose={() => setIsModalOpen(false)}
+          category={activeCategory}
         />
       </div>
     </ReactLenis>

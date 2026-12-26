@@ -34,10 +34,9 @@ export const PROJECT_CATEGORIES = [
         name: "Courier Service Management System",
         fullName: "Logistics Management System",
         description:
-          "Enterprise-grade admin dashboard with real-time driver tracking and automated reporting.",
+          "The courier part of the Online Enclosed Polytunnel Management (OEPM) system, a group project. I built driver management, delivery management and real-time driver tracking.",
         tech: ["MongoDB", "Express.js", "React", "Node.js"],
-        githubLink:
-          "https://github.com/AnjanaTinush/OEPM_System",
+        githubLink: "https://github.com/AnjanaTinush/OEPM_System",
         image:
           "https://res.cloudinary.com/dksfpirc6/image/upload/v1771135528/oepm_f4ft2g.webp",
       },
@@ -59,7 +58,14 @@ export const PROJECT_CATEGORIES = [
         fullName: "Autonomous Plant Identification & Precision Spraying",
         description:
           "Final-year research project by a 4-member team. An autonomous robot that follows a line through the polytunnel, identifies each cucumber plant by RFID, detects its leaves with a custom YOLOv8 model, and sprays only when downy or powdery mildew is found.",
-        tech: ["ESP32", "Arduino", "YOLOv8", "FastAPI", "Firebase", "React Native"],
+        tech: [
+          "ESP32",
+          "Arduino",
+          "YOLOv8",
+          "FastAPI",
+          "Firebase",
+          "React Native",
+        ],
         githubLink: "https://github.com/SulanaPeiris/polycrop",
         image:
           "https://res.cloudinary.com/dksfpirc6/image/upload/v1795079050/2026_04_12_20_13_IMG_4726_wpdlhf.png",
