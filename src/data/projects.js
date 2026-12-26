@@ -16,12 +16,12 @@ export const PROJECT_CATEGORIES = [
         description:
           "Jobright is a high-performance, full-stack job application tracker and career pipeline manager built to streamline the job search with an interactive drag-and-drop Kanban interface, secure authentication, and cloud-native document vaulting.",
         tech: [
-          "Next Js",
-          "Mongo DB",
+          "Next.js",
+          "MongoDB",
           "Better-Auth",
-          "Tailwind css",
+          "Tailwind CSS",
           "Cloudinary",
-          "Vercell",
+          "Vercel",
         ],
         githubLink:
           "https://github.com/janithwijethunga/Job-Application-Tracker",
@@ -35,32 +35,32 @@ export const PROJECT_CATEGORIES = [
         fullName: "Logistics Management System",
         description:
           "Enterprise-grade admin dashboard with real-time driver tracking and automated reporting.",
-        tech: ["MongoDB", "Express", "React", "Node"],
+        tech: ["MongoDB", "Express.js", "React", "Node.js"],
         githubLink:
-          "https://github.com/SulanaPeiris/polyTunnel_management_system",
+          "https://github.com/AnjanaTinush/OEPM_System",
         image:
           "https://res.cloudinary.com/dksfpirc6/image/upload/v1771135528/oepm_f4ft2g.webp",
       },
       {
-        id: 2,
+        id: 3,
         name: "Jclothing Ecommerce Platform",
         fullName: "Ecommerce Web Application Frontend",
         description:
           "User-friendly interface for browsing products, managing cart, and seamless checkout experience.",
-        tech: ["React Js"],
+        tech: ["React"],
         githubLink: "https://github.com/janithwijethunga/JClothing",
         image:
           "https://res.cloudinary.com/dksfpirc6/image/upload/v1771135545/jclothing_iow31y.webp",
       },
       {
-        id: 2,
-        text1: "Final year Research project",
-        name: "RFID-BASED IOT robot for cucumbrt plant identification and precision spraying.",
-        fullName: "Ecommerce Web Application Frontend",
+        id: 4,
+        text1: "Final-Year Research Project",
+        name: "RFID-Based IoT Robot for Cucumber Polytunnels",
+        fullName: "Autonomous Plant Identification & Precision Spraying",
         description:
-          "User-friendly interface for browsing products, managing cart, and seamless checkout experience.",
-        tech: ["React Native", "Node Js", "YOLOv8", "Firebase", "ESP32"],
-        githubLink: "https://github.com/janithwijethunga/JClothing",
+          "Final-year research project by a 4-member team. An autonomous robot that follows a line through the polytunnel, identifies each cucumber plant by RFID, detects its leaves with a custom YOLOv8 model, and sprays only when downy or powdery mildew is found.",
+        tech: ["ESP32", "Arduino", "YOLOv8", "FastAPI", "Firebase", "React Native"],
+        githubLink: "https://github.com/SulanaPeiris/polycrop",
         image:
           "https://res.cloudinary.com/dksfpirc6/image/upload/v1795079050/2026_04_12_20_13_IMG_4726_wpdlhf.png",
         imageArray: [
@@ -76,7 +76,7 @@ export const PROJECT_CATEGORIES = [
           "https://res.cloudinary.com/dksfpirc6/image/upload/v1795078165/2026_03_09_11_33_IMG_3124_ngnv8p.jpg",
         ],
         overview:
-          "For my undergraduate research dissertation at SLIIT, I designed and developed an autonomous RFID-based IoT robot to automate disease monitoring and precision spraying in cucumber polytunnels. To overcome the limitations of manual inspection and wasteful blanket spraying on tall, vertically grown cucumber plants, I engineered a modular mobile platform powered by an ESP32 microcontroller. I integrated IR sensors for autonomous line-following navigation and an MFRC522 RFID reader to link each physical plant to an individual digital health record. To inspect leaves across varying canopy heights, I built a stepper-driven vertical gantry carrying a mobile camera controlled via a React Native app. I trained a custom YOLOv8 computer vision model to detect cucumber leaves in real time, used Firebase Firestore for cloud synchronization, scan logging, and fail-safe decision handshakes, and implemented a servo-controlled nozzle and pump system for targeted treatment.",
+          "For our final-year research project at SLIIT, our 4-member team developed an autonomous RFID-based IoT robot for disease monitoring and precision spraying in cucumber polytunnels. Checking tall, vertically grown cucumber plants by hand is slow, and spraying the whole polytunnel wastes chemicals. My part was building the robot and the leaf detection model. I built the robot as a modular mobile platform using an ESP32 microcontroller and Arduino. IR sensors let it follow a line through the polytunnel on its own, and an MFRC522 RFID reader links each plant to its own digital health record. To inspect leaves at different heights, I built a stepper-driven vertical gantry that carries a phone camera. I trained a custom YOLOv8 model to detect cucumber leaves in the phone's images, reaching over 98% mAP50 on 201 validation images. The detected leaves are then checked by the team's disease model for downy mildew and powdery mildew. The result is sent to the robot through Firebase Firestore, and if disease is found, the robot sprays the plant using two spray bottles and a servo-controlled nozzle. If no decision arrives in time, it does not spray. My teammates developed the React Native app used to capture images and view results.",
       },
     ],
   },

@@ -1,4 +1,4 @@
-import React from "react";
+import { useState } from "react";
 import {
   FiMail,
   FiGithub,
@@ -15,7 +15,35 @@ import Input from "./../Components/ui/Input";
 import Textarea from "./../Components/ui/Textarea";
 import { contactCards } from "../data/contact";
 
+const FORM_ENDPOINT = "https://formspree.io/f/xeakvonq";
+
 const ContactSection = () => {
+  // "idle" | "sending" | "success" | "error"
+  const [status, setStatus] = useState("idle");
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (status === "sending") return;
+
+    const form = e.currentTarget;
+    setStatus("sending");
+
+    try {
+      const res = await fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new FormData(form),
+      });
+      if (!res.ok) throw new Error(`Form error: ${res.status}`);
+
+      form.reset();
+      setStatus("success");
+    } catch {
+      // Keep the visitor's text in the form so they can try again
+      setStatus("error");
+    }
+  };
+
   const getIcon = (label) => {
     switch (label.toLowerCase()) {
       case "email":
@@ -145,8 +173,18 @@ const ContactSection = () => {
               {/* Inputs Section Wrapper with Grid layout for Name/Email */}
               <form
                 className="relative flex flex-grow flex-col justify-center space-y-6"
-                onSubmit={(e) => e.preventDefault()}
+                onSubmit={handleSubmit}
               >
+                {/* Hidden spam trap: people never see it, simple bots fill it in */}
+                <input
+                  type="text"
+                  name="_gotcha"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="hidden"
+                />
+
                 <div className="space-y-5">
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     {/* Input Field 1 - Name */}
@@ -156,6 +194,8 @@ const ContactSection = () => {
                         type="text"
                         name="name"
                         autoComplete="name"
+                        aria-label="Full name"
+                        maxLength={100}
                         placeholder="Enter your Full Name"
                         className={fieldClass}
                       />
@@ -169,6 +209,8 @@ const ContactSection = () => {
                         type="email"
                         name="email"
                         autoComplete="email"
+                        aria-label="Email address"
+                        required
                         placeholder="Enter your Email Address"
                         className={fieldClass}
                       />
@@ -182,6 +224,8 @@ const ContactSection = () => {
                     <Input
                       type="text"
                       name="subject"
+                      aria-label="Email subject"
+                      maxLength={150}
                       placeholder="What is this Message regarding?"
                       className={fieldClass}
                     />
@@ -194,6 +238,9 @@ const ContactSection = () => {
                     <Textarea
                       rows={4}
                       name="message"
+                      aria-label="Message"
+                      required
+                      maxLength={2000}
                       placeholder="Type your Message here..."
                       className={`${fieldClass} resize-none leading-relaxed`}
                     />
@@ -205,12 +252,36 @@ const ContactSection = () => {
                 <div className="pt-3">
                   <Button
                     type="submit"
+                    disabled={status === "sending"}
                     className="group/btn relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-2xl bg-black px-6 py-4 text-[10px] font-black uppercase tracking-[0.22em] text-neutral-950 shadow-[0_20px_45px_rgba(0,0,0,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-neutral-100 hover:shadow-[0_25px_60px_rgba(99,102,241,0.16)]"
                   >
                     <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-neutral-950/10 to-transparent transition-transform duration-700 group-hover/btn:translate-x-full" />
-                    <span className="relative">Send Message</span>
+                    <span className="relative">
+                      {status === "sending" ? "Sending..." : "Send Message"}
+                    </span>
                     <FiSend className="relative h-3.5 w-3.5 text-neutral-600 transition-transform duration-300 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-1 group-hover/btn:text-neutral-950" />
                   </Button>
+
+                  <p
+                    role="status"
+                    aria-live="polite"
+                    className={`mt-4 min-h-[1.25rem] text-center text-sm ${
+                      status === "error" ? "text-red-400" : "text-emerald-400"
+                    }`}
+                  >
+                    {status === "success" && "Message sent! I'll reply soon."}
+                    {status === "error" && (
+                      <>
+                        Something went wrong. Please email me at{" "}
+                        <a
+                          href="mailto:janithwijethunga5@gmail.com"
+                          className="underline"
+                        >
+                          janithwijethunga5@gmail.com
+                        </a>
+                      </>
+                    )}
+                  </p>
                 </div>
               </form>
             </div>
