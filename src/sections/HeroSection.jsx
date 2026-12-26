@@ -56,7 +56,6 @@ export default function HeroAboutScroll() {
 
       // ✅ Initial: about is positioned below (not hidden via opacity)
       gsap.set(heroText, { y: 0 });
-      gsap.set(aboutText, { y: 500 }); // starts below
       gsap.set(imageWrap, { x: 0, scale: 1, rotate: 0 });
       gsap.set(cardEls, { y: 0 });
 
@@ -66,6 +65,8 @@ export default function HeroAboutScroll() {
       const mm = gsap.matchMedia();
 
       mm.add("(min-width: 1024px)", () => {
+        gsap.set(aboutText, { y: 500 }); // starts below (desktop only)
+
         const computeRightCornerX = () => {
           const container = containerRef.current;
           if (!container) return 0;
@@ -151,28 +152,7 @@ export default function HeroAboutScroll() {
         };
       });
 
-      // Mobile: no right-corner travel (keep centered), still real scroll swap
-      mm.add("(max-width: 1023px)", () => {
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: section,
-            start: "top top",
-            end: "+=120%",
-            scrub: true,
-            pin: true,
-            anticipatePin: 1,
-          },
-        });
-
-        tl.to(cardsWrap, { y: -180, ease: "none" }, 0);
-        tl.to(heroText, { y: -240, ease: "none" }, 0);
-        tl.to(aboutText, { y: 0, ease: "none" }, 0);
-
-        return () => {
-          tl.scrollTrigger?.kill();
-          tl.kill();
-        };
-      });
+      // Mobile and tablet: no pinning, the content just scrolls normally
 
       return () => mm.revert();
     }, sectionRef);
@@ -185,7 +165,7 @@ export default function HeroAboutScroll() {
       <div id="home" className="absolute top-0" />
       <section
         ref={sectionRef}
-        className="relative overflow-hidden pb-16 pt-32 h-screen flex items-center"
+        className="relative overflow-hidden pb-16 pt-28 lg:flex lg:h-screen lg:items-center lg:pt-32"
       >
         {/* background blobs */}
         <div className="pointer-events-none absolute inset-0">
@@ -195,9 +175,9 @@ export default function HeroAboutScroll() {
         </div>
 
         <Container ref={containerRef} className="relative">
-          <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr_1fr]">
+          <div className="grid items-center gap-8 lg:gap-12 lg:grid-cols-[1fr_1.1fr_1fr]">
             {/* LEFT — clip area */}
-            <div className="relative min-h-[360px] overflow-hidden">
+            <div className="relative text-center lg:min-h-[360px] lg:overflow-hidden lg:text-left">
               {/* HERO layer */}
               <div
                 ref={heroTextRef}
@@ -207,7 +187,7 @@ export default function HeroAboutScroll() {
                   {heroContent.greeting}
                 </p>
 
-                <h1 className="text-4xl font-semibold text-neutral-100 md:text-5xl lg:text-display-1">
+                <h1 className="text-4xl font-semibold text-neutral-100 md:text-5xl xl:text-display-1">
                   {heroContent.name}
                 </h1>
 
@@ -219,7 +199,7 @@ export default function HeroAboutScroll() {
                   {heroContent.bio}
                 </p>
 
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="flex flex-wrap items-center justify-center gap-3 lg:justify-start">
                   <Button as="a" href="#contact" variant="primary">
                     Contact Me
                   </Button>
@@ -233,21 +213,21 @@ export default function HeroAboutScroll() {
             </div>
             <div
               ref={aboutTextRef}
-              className="absolute inset-0 will-change-transform w-full"
+              className="order-last -mx-6 will-change-transform lg:absolute lg:inset-0 lg:order-none lg:mx-0"
             >
               <AboutSection />
             </div>
 
             {/* CENTER — image */}
-            <div className="relative mx-auto flex w-full max-w-[440px] justify-center lg:justify-start">
+            <div className="relative order-first mx-auto flex w-full max-w-[440px] justify-center lg:order-none lg:justify-start">
               <div
                 ref={imageWrapRef}
-                className="relative will-change-transform aspect-[4/5] w-full"
+                className="relative h-56 w-56 overflow-hidden rounded-full bg-gradient-to-b from-primary-500 to-neutral-700 ring-4 ring-primary-500/30 will-change-transform md:h-64 md:w-64 lg:aspect-[4/5] lg:h-auto lg:w-full lg:overflow-visible lg:rounded-none lg:bg-none lg:ring-0"
               >
                 <img
                   src="https://res.cloudinary.com/dksfpirc6/image/upload/v1771135547/Me_sl9phq.webp"
                   alt={heroContent.name}
-                  className="relative w-full select-none object-cover rounded-3xl"
+                  className="relative h-full w-full select-none object-cover object-top lg:h-auto lg:rounded-3xl"
                   draggable={false}
                   onLoad={() => ScrollTrigger.refresh()} // 👈 Forces GSAP to recalculate with real dimensions
                 />
