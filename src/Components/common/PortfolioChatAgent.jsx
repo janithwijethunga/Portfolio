@@ -379,12 +379,12 @@ export default function PortfolioChatAgent() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask about my projects, stack..."
-                className="flex-1 bg-transparent px-1 py-1 text-xs text-zinc-100 placeholder-zinc-500 outline-none"
+                className="min-w-0 flex-1 bg-transparent px-1 py-1 text-base text-zinc-100 sm:text-xs placeholder-zinc-500 outline-none"
               />
               <button
                 type="submit"
                 disabled={loading || !input.trim()}
-                className="flex h-7 w-7 items-center justify-center rounded-lg bg-zinc-100 text-zinc-950 transition-all hover:bg-white active:scale-95 disabled:opacity-30 disabled:hover:bg-zinc-100 cursor-pointer"
+                className="flex h-9 w-9 shrink-0 items-center sm:h-7 sm:w-7 justify-center rounded-lg bg-zinc-100 text-zinc-950 transition-all hover:bg-white active:scale-95 disabled:opacity-30 disabled:hover:bg-zinc-100 cursor-pointer"
                 aria-label="Send message"
               >
                 <FiSend className="text-xs" />

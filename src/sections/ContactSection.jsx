@@ -83,10 +83,10 @@ const ContactSection = () => {
     "group/input relative rounded-2xl border border-neutral-800/70 bg-neutral-950/45 px-4 py-3 transition-all duration-300 hover:border-neutral-700/80 focus-within:border-indigo-500/70 focus-within:bg-neutral-950/70 focus-within:shadow-[0_0_0_1px_rgba(99,102,241,0.15),0_18px_45px_rgba(0,0,0,0.25)]";
 
   const fieldLabel =
-    "mb-1.5 block text-base font-mono uppercase tracking-[0.22em] text-neutral-600 transition-colors duration-300 group-focus-within/input:text-indigo-400";
+    "mb-1.5 block text-xs font-mono uppercase tracking-[0.14em] sm:text-base sm:tracking-[0.22em] text-neutral-600 transition-colors duration-300 group-focus-within/input:text-indigo-400";
 
   const fieldClass =
-    "w-full border-none bg-transparent px-0 py-1 text-sm font-medium text-white placeholder:text-neutral-700 focus:ring-0 focus:outline-none";
+    "w-full border-none bg-transparent px-0 py-1 !text-base font-medium sm:!text-sm text-white placeholder:text-neutral-700 focus:ring-0 focus:outline-none";
 
   return (
     <section
@@ -101,17 +101,17 @@ const ContactSection = () => {
       </div>
 
       <div className="relative z-10 flex min-h-[calc(100vh-10rem)] w-full items-center justify-center">
-        <Card className="relative w-full max-w-6xl overflow-hidden rounded-[2rem] border border-neutral-800/70 bg-neutral-900/20 p-0 shadow-[0_50px_120px_rgba(0,0,0,0.85)] backdrop-blur-xl">
+        <Card className="relative w-full max-w-6xl overflow-hidden rounded-[2rem] border border-neutral-800/70 bg-neutral-900/20 !p-0 shadow-[0_50px_120px_rgba(0,0,0,0.85)] backdrop-blur-xl">
           {/* Top Glow Border */}
           <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-indigo-400/70 to-transparent" />
 
           <div className="grid w-full grid-cols-1 lg:grid-cols-12">
             {/* ================= LEFT CONTROLS PANEL (35% Width) ================= */}
-            <div className="relative flex flex-col border-b border-neutral-800/70 bg-neutral-950/55 p-6 md:p-8 lg:col-span-5 lg:h-[580px] lg:border-b-0 lg:border-r">
+            <div className="relative flex flex-col border-b border-neutral-800/70 bg-neutral-950/55 p-5 sm:p-6 md:p-8 lg:col-span-5 lg:border-b-0 lg:border-r">
               <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(99,102,241,0.12),transparent_32%)]" />
 
               {/* Header Info */}
-              <div className="relative space-y-5 mb-10">
+              <div className="relative mb-6 space-y-5">
                 <div className="space-y-3">
                   <h3 className="text-4xl font-black uppercase italic leading-[0.9] tracking-tighter text-white md:text-5xl lg:text-4xl">
                     Let's Build <br />
@@ -123,7 +123,7 @@ const ContactSection = () => {
               </div>
 
               {/* New Cyber-Style Minimalist List Instead of Heavy Cards */}
-              <div className="relative my-8 space-y-3 lg:my-0">
+              <div className="relative space-y-3">
 
                 {contactCards.map((item) => {
                   const iconMeta = getIcon(item.label);
@@ -140,7 +140,7 @@ const ContactSection = () => {
 
                       <div className="relative flex min-w-0 items-center gap-3">
                         <div
-                          className={`rounded-xl border p-2.5 shadow-lg transition-all duration-300 group-hover:scale-105 ${iconMeta.color}`}
+                          className={`shrink-0 rounded-xl border p-2.5 shadow-lg transition-all duration-300 group-hover:scale-105 ${iconMeta.color}`}
                         >
                           {iconMeta.icon}
                         </div>
@@ -149,13 +149,13 @@ const ContactSection = () => {
                           <p className="text-[9px] font-mono uppercase tracking-wider text-neutral-500">
                             {item.label}
                           </p>
-                          <p className="max-w-[190px] truncate text-xs font-semibold text-neutral-300 transition-colors duration-300 group-hover:text-white sm:max-w-xs lg:max-w-[170px]">
+                          <p className="break-all text-[11px] sm:text-xs font-semibold text-neutral-300 transition-colors duration-300 group-hover:text-white">
                             {item.value}
                           </p>
                         </div>
                       </div>
 
-                      <div className="relative rounded-lg border border-neutral-800 bg-neutral-900 p-1.5 text-neutral-500 transition-all duration-300 group-hover:border-white group-hover:bg-white group-hover:text-neutral-950">
+                      <div className="relative ml-3 shrink-0 rounded-lg border border-neutral-800 bg-neutral-900 p-1.5 text-neutral-500 transition-all duration-300 group-hover:border-white group-hover:bg-white group-hover:text-neutral-950">
                         <FiArrowUpRight className="h-3.5 w-3.5" />
                       </div>
                     </a>
@@ -165,7 +165,7 @@ const ContactSection = () => {
             </div>
 
             {/* ================= RIGHT TRANSMISSION GRID (65% Width) ================= */}
-            <div className="relative flex flex-col justify-between bg-neutral-900/20 p-6 lg:col-span-7 ">
+            <div className="relative flex flex-col justify-between bg-neutral-900/20 p-5 sm:p-6 md:p-8 lg:col-span-7">
               {/* Subtle Decorative Background Corner Grid lines */}
               <div className="pointer-events-none absolute right-0 top-0 h-40 w-40 bg-[radial-gradient(rgba(255,255,255,0.12)_1px,transparent_1px)] opacity-20 [background-size:9px_9px]" />
               <div className="pointer-events-none absolute bottom-0 left-0 h-40 w-40 bg-[radial-gradient(rgba(99,102,241,0.18)_1px,transparent_1px)] opacity-20 [background-size:10px_10px]" />
@@ -189,7 +189,7 @@ const ContactSection = () => {
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     {/* Input Field 1 - Name */}
                     <div className={fieldWrap}>
-                      <span className={fieldLabel}>FullName</span>
+                      <span className={fieldLabel}>Full Name</span>
                       <Input
                         type="text"
                         name="name"

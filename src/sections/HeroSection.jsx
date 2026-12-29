@@ -187,7 +187,7 @@ export default function HeroAboutScroll() {
                   {heroContent.greeting}
                 </p>
 
-                <h1 className="text-4xl font-semibold text-neutral-100 md:text-5xl xl:text-display-1">
+                <h1 className="text-4xl font-semibold text-neutral-100 md:text-5xl lg:text-[2.5rem] lg:leading-tight xl:text-display-1">
                   {heroContent.name}
                 </h1>
 

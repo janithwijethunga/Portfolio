@@ -37,7 +37,7 @@ const Navbar = () => {
   return (
     <nav className="fixed top-0 left-0 right-0 z-[9999]">
       <div className="mx-auto w-full">
-        <div className="flex items-center justify-between px-5 py-3 bg-neutral-900/80 backdrop-blur-md">
+        <div className="flex items-center justify-between px-5 py-2 md:py-3 bg-neutral-900/80 backdrop-blur-md">
           {" "}
           <Link
             to="/"
@@ -72,8 +72,9 @@ const Navbar = () => {
           <button
             type="button"
             onClick={() => setIsOpen((prev) => !prev)}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-neutral-700 text-neutral-200 transition hover:bg-neutral-800 md:hidden"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-neutral-700 text-neutral-200 transition hover:bg-neutral-800 md:hidden"
             aria-label="Toggle menu"
+            aria-expanded={isOpen}
           >
             <span className="text-lg">{isOpen ? "-" : "+"}</span>
           </button>
@@ -81,7 +82,10 @@ const Navbar = () => {
         <MobileMenu
           isOpen={isOpen}
           onClose={() => setIsOpen(false)}
-          items={navItems}
+          items={[
+            ...navItems,
+            { name: "Contact", href: "#contact", id: "contact" },
+          ]}
           onScroll={onScroll}
         />
       </div>

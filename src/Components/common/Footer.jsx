@@ -8,7 +8,7 @@ const Footer = () => {
   );
 
   return (
-    <footer className="border-t border-neutral-800 bg-neutral-900/60 py-12">
+    <footer className="border-t border-neutral-800 bg-neutral-900/60 pb-28 pt-12 lg:pb-12">
       <Container className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
         <div className="space-y-2">
           <p className="text-sm font-semibold text-neutral-100">Janith Wijethunga</p>

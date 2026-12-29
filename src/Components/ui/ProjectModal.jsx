@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate } from "react-router-dom"; // 1. Import useNavigate
 
@@ -34,9 +35,9 @@ const ProjectModal = ({ isOpen, onClose, category }) => {
     navigate(`/projects/${slug}`, { state: { project } }); // Passes project data to the new page
   };
 
-  return (
+  return createPortal(
     <AnimatePresence>
-      <div className="fixed inset-0 mt-8 z-[100] flex items-center justify-center p-4 sm:p-6 md:p-10">
+      <div className="fixed inset-0 z-[10000] flex items-center justify-center p-3 sm:p-6 md:p-10">
         
         {/* Backdrop */}
         <motion.div
@@ -57,19 +58,19 @@ const ProjectModal = ({ isOpen, onClose, category }) => {
         >
           
           {/* Modal Header */}
-          <div className="p-6 md:p-7 border-b border-neutral-800 flex justify-between items-center bg-neutral-900/50 backdrop-blur-sm sticky top-0 z-10">
+          <div className="p-4 md:p-6 border-b border-neutral-800 flex justify-between items-center gap-4 bg-neutral-900/50 backdrop-blur-sm sticky top-0 z-10">
             <div>
               <p className="text-xs font-mono tracking-widest uppercase font-bold text-indigo-400">
                 {category.fullName}
               </p>
-              <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tight text-white mt-1">
+              <h2 className="text-xl md:text-3xl font-black uppercase tracking-tight text-white mt-1">
                 {category.name} 
               </h2>
             </div>
             
             <button
               onClick={onClose}
-              className="p-3 rounded-full bg-neutral-800 border border-neutral-700 hover:bg-white hover:text-neutral-950 hover:border-white transition-all text-sm font-bold uppercase tracking-widest cursor-pointer pointer-events-auto"
+              className="shrink-0 px-4 py-3 rounded-full bg-neutral-800 border border-neutral-700 hover:bg-white hover:text-neutral-950 hover:border-white transition-all text-sm font-bold uppercase tracking-widest cursor-pointer pointer-events-auto"
             >
               ✕ Close
             </button>
@@ -77,7 +78,7 @@ const ProjectModal = ({ isOpen, onClose, category }) => {
 
           <div 
             data-lenis-prevent
-            className="flex-1 overflow-y-auto p-6 md:p-4 space-y-8 select-text pointer-events-auto"
+            className="flex-1 overflow-y-auto overscroll-contain p-4 md:p-6 space-y-8 select-text pointer-events-auto"
             style={{ 
               overflowY: 'auto', 
               WebkitOverflowScrolling: 'touch',
@@ -145,7 +146,8 @@ const ProjectModal = ({ isOpen, onClose, category }) => {
 
         </motion.div>
       </div>
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 };
 

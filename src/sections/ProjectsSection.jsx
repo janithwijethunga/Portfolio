@@ -21,57 +21,62 @@ const AdvancedScroll = () => {
     const totalPanels = panels.length;
 
     const ctx = gsap.context(() => {
-      // HORIZONTAL RAIL SLIDE TIMELINE
-      const pinTimeline = gsap.timeline({
-        scrollTrigger: {
-          trigger: triggerRef.current,
-          start: "top top",
-          end: () => `+=${window.innerWidth * (totalPanels - 0.2)}`,
-          pin: true,
-          scrub: 1.2,
-          invalidateOnRefresh: true,
-        },
-      });
+      const mm = gsap.matchMedia();
 
-      pinTimeline.to(panels, {
-        xPercent: -100 * (totalPanels - 1),
-        ease: "none",
-      });
-
-      // PARALLAX EFFECTS
-      panels.forEach((panel) => {
-        gsap.fromTo(
-          panel.querySelector(".bg-parallax-text"),
-          { xPercent: 30 },
-          {
-            xPercent: -30,
-            ease: "none",
-            scrollTrigger: {
-              trigger: panel,
-              containerAnimation: pinTimeline,
-              start: "left right",
-              end: "right left",
-              scrub: true,
-            },
+      // Small or sideways phones scroll down normally instead
+      mm.add("(min-height: 640px), (min-width: 1024px)", () => {
+        // HORIZONTAL RAIL SLIDE TIMELINE
+        const pinTimeline = gsap.timeline({
+          scrollTrigger: {
+            trigger: triggerRef.current,
+            start: "top top",
+            end: () => `+=${window.innerWidth * (totalPanels - 0.2)}`,
+            pin: true,
+            scrub: 1.2,
+            invalidateOnRefresh: true,
           },
-        );
+        });
 
-        gsap.fromTo(
-          panel.querySelector(".card-image-layer"),
-          { scale: 1.2, yPercent: -10 },
-          {
-            scale: 1,
-            yPercent: 10,
-            ease: "none",
-            scrollTrigger: {
-              trigger: panel,
-              containerAnimation: pinTimeline,
-              start: "left right",
-              end: "right left",
-              scrub: true,
+        pinTimeline.to(panels, {
+          xPercent: -100 * (totalPanels - 1),
+          ease: "none",
+        });
+
+        // PARALLAX EFFECTS
+        panels.forEach((panel) => {
+          gsap.fromTo(
+            panel.querySelector(".bg-parallax-text"),
+            { xPercent: 30 },
+            {
+              xPercent: -30,
+              ease: "none",
+              scrollTrigger: {
+                trigger: panel,
+                containerAnimation: pinTimeline,
+                start: "left right",
+                end: "right left",
+                scrub: true,
+              },
             },
-          },
-        );
+          );
+
+          gsap.fromTo(
+            panel.querySelector(".card-image-layer"),
+            { scale: 1.2, yPercent: -10 },
+            {
+              scale: 1,
+              yPercent: 10,
+              ease: "none",
+              scrollTrigger: {
+                trigger: panel,
+                containerAnimation: pinTimeline,
+                start: "left right",
+                end: "right left",
+                scrub: true,
+              },
+            },
+          );
+        });
       });
     }, containerRef);
 
@@ -94,21 +99,21 @@ const AdvancedScroll = () => {
         {/* MASTER SCROLL TIMELINE ARENA */}
         <div
           ref={triggerRef}
-          className="relative h-screen w-full overflow-hidden"
+          className="relative h-[100svh] w-full overflow-hidden [@media(max-height:639.98px)_and_(max-width:1023.98px)]:h-auto"
         >
           {/* TOP MODERN HUD NAVBAR */}
-          <div className="absolute top-16 left-8 md:left-16 right-8 md:right-16 flex justify-between items-center z-50 pointer-events-none">
-            <h1 className="text-sm font-black uppercase tracking-[0.4em] text-neutral-400">
+          <div className="absolute top-20 left-6 md:left-16 right-6 md:right-16 flex justify-between items-center z-50 pointer-events-none">
+            <div className="text-sm font-black uppercase tracking-[0.12em] text-neutral-400 sm:tracking-[0.4em]">
               <SectionHeader title="All Projects" />
-            </h1>
+            </div>
           </div>
 
           {/* HORIZONTAL PANELS TRACK STAGE (show 3 Categories) */}
-          <div className="flex h-full w-max will-change-transform">
+          <div className="flex h-full w-max will-change-transform [@media(max-height:639.98px)_and_(max-width:1023.98px)]:w-full [@media(max-height:639.98px)_and_(max-width:1023.98px)]:flex-col">
             {PROJECT_CATEGORIES.map((category) => (
               <div
                 key={category.id}
-                className="project-panel relative w-screen h-screen flex items-center justify-center bg-neutral-950 px-6 md:px-16 overflow-hidden"
+                className="project-panel relative flex h-full w-screen items-center justify-center overflow-hidden bg-neutral-950 px-6 pb-6 pt-32 md:px-16 lg:pt-24 [@media(max-height:639.98px)_and_(max-width:1023.98px)]:w-full"
               >
                 {/* BACKDROP PARALLAX TEXT */}
                 <div className="absolute inset-x-0 bottom-1/4 flex items-center justify-center pointer-events-none z-0">
@@ -118,9 +123,9 @@ const AdvancedScroll = () => {
                 </div>
 
                 {/* SPLIT INTERACTIVE CANVAS PANEL */}
-                <div className="relative w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center z-10 pt-12">
+                <div className="relative w-full max-w-6xl z-10 grid grid-cols-1 items-center gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-16">
                   {/* Left Side: Media Frame */}
-                  <div className="lg:col-span-7 w-full h-[280px] sm:h-[450px] rounded-3xl overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.8)] border border-neutral-800/40 group relative">
+                  <div className="lg:col-span-7 w-full h-[clamp(170px,32svh,280px)] sm:h-[clamp(200px,42svh,450px)] rounded-3xl overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.8)] border border-neutral-800/40 group relative">
                     <div className="card-image-layer absolute inset-0 w-full h-full will-change-transform">
                       <img
                         src={category.image}
@@ -132,7 +137,7 @@ const AdvancedScroll = () => {
                   </div>
 
                   {/* Right Side: Specifications UI */}
-                  <div className="lg:col-span-5 space-y-6 text-left">
+                  <div className="lg:col-span-5 space-y-4 text-left sm:space-y-6">
                     <div className="space-y-2">
                       <p
                         className="text-xs font-mono tracking-[0.3em] uppercase font-bold"

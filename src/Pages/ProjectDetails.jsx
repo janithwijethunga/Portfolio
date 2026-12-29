@@ -62,7 +62,7 @@ const ProjectDetails = () => {
     : [];
 
   return (
-    <div className="mt-10 min-h-screen bg-neutral-950 text-white selection:bg-indigo-500 selection:text-white pb-24">
+    <div className="min-h-screen bg-neutral-950 pt-[60px] md:pt-12 text-white selection:bg-indigo-500 selection:text-white pb-24">
       {/* Inline CSS for smooth GPU-accelerated marquee that pauses cleanly on hover */}
       <style>{`
         @keyframes marqueeScroll {
@@ -80,8 +80,8 @@ const ProjectDetails = () => {
       `}</style>
 
       {/* Top Sticky Navigation Bar */}
-      <nav className="sticky top-0 z-50 bg-neutral-950/80 backdrop-blur-md border-b border-neutral-800/80">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <nav className="sticky top-[60px] z-50 bg-neutral-950/80 md:top-12 backdrop-blur-md border-b border-neutral-800/80">
+        <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3 sm:px-6 sm:py-4">
           <button
             onClick={() => navigate(-1)}
             className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-neutral-400 hover:text-white transition-colors cursor-pointer group"
@@ -89,10 +89,12 @@ const ProjectDetails = () => {
             <span className="transform group-hover:-translate-x-1 transition-transform">
               ←
             </span>
-            Back to Projects
+            <span>
+              Back<span className="hidden sm:inline"> to Projects</span>
+            </span>
           </button>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             {project.liveLink && (
               <a
                 href={project.liveLink}
@@ -119,7 +121,7 @@ const ProjectDetails = () => {
       </nav>
 
       {/* Main Content Container */}
-      <main className="max-w-6xl mx-auto px-6 md:pt-16 space-y-14">
+      <main className="max-w-6xl mx-auto px-4 pt-8 space-y-10 sm:px-6 md:pt-16 md:space-y-14">
         {/* Hero Header */}
         <motion.header
           initial={{ opacity: 0, y: 20 }}
@@ -148,7 +150,7 @@ const ProjectDetails = () => {
             )}
           </div>
 
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight leading-none">
+          <h1 className="break-words text-3xl font-black uppercase leading-none tracking-tight sm:text-5xl lg:text-7xl">
             {project.name}
           </h1>
         </motion.header>
@@ -217,7 +219,7 @@ const ProjectDetails = () => {
         )}
 
         {/* Two-Column Content */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 pt-2">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 pt-2 lg:gap-12">
           {/* Left 2 Columns: Project Overview & Optional Extra Fields from projects.js */}
           <div className="lg:col-span-2 space-y-10">
             <section className="space-y-4">
@@ -268,7 +270,7 @@ const ProjectDetails = () => {
 
           {/* Right Column: Tech Stack & Links Sidebar */}
           <aside>
-            <div className="bg-neutral-900/60 border border-neutral-800 rounded-3xl p-6 space-y-6 sticky top-24">
+            <div className="bg-neutral-900/60 border border-neutral-800 rounded-3xl p-6 space-y-6 lg:sticky lg:top-32">
               {project.tech?.length > 0 && (
                 <div>
                   <h3 className="text-xs font-mono uppercase tracking-widest text-neutral-400 font-bold mb-4">

@@ -57,74 +57,59 @@ const InterestsSection = () => {
         });
       };
 
-      // 💳 2. CARDS: Initial State
-      cards.forEach((card, i) => {
-        const cardAngle = (i / cards.length) * Math.PI * 2;
-        const startDist = Math.max(window.innerWidth, window.innerHeight) * 0.8;
+      renderStars(0);
 
-        gsap.set(card, {
-          left: "50%",
-          top: "50%",
-          xPercent: -50,
-          yPercent: -50,
-          x: Math.cos(cardAngle) * startDist,
-          y: Math.sin(cardAngle) * startDist,
-          z: gsap.utils.random(-400, -100),
-          rotationX: gsap.utils.random(-45, 45),
-          rotationY: gsap.utils.random(-45, 45),
-          rotationZ: gsap.utils.random(-30, 30),
-          opacity: 0,
+      // 💳 2. CARDS: the CSS grid decides where each card ends up.
+      // GSAP only scatters them first, then brings them back to the grid.
+      const mm = gsap.matchMedia();
+
+      // Small or sideways phones show the plain grid instead
+      mm.add("(min-height: 640px), (min-width: 1024px)", () => {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top top",
+            end: () => `+=${window.innerHeight * 2.0}`,
+            pin: true,
+            scrub: 1,
+            invalidateOnRefresh: true,
+            onUpdate: (self) => renderStars(self.progress),
+          },
         });
+
+        cards.forEach((card, i) => {
+          const angle = (i / cards.length) * Math.PI * 2;
+          const distance = () =>
+            Math.max(window.innerWidth, window.innerHeight) * 0.8;
+
+          tl.fromTo(
+            card,
+            {
+              x: () => Math.cos(angle) * distance(),
+              y: () => Math.sin(angle) * distance(),
+              z: gsap.utils.random(-400, -100),
+              rotationX: gsap.utils.random(-45, 45),
+              rotationY: gsap.utils.random(-45, 45),
+              rotationZ: gsap.utils.random(-30, 30),
+              opacity: 0,
+            },
+            {
+              x: 0,
+              y: 0,
+              z: 0,
+              rotationX: 0,
+              rotationY: 0,
+              rotationZ: 0,
+              opacity: 1,
+              duration: 80,
+              ease: "power3.out",
+            },
+            0,
+          );
+        });
+
+        tl.to({}, { duration: 1 });
       });
-
-      // ⚙️ 3. SCROLLTRIGGER TIMELINE: Inbound Convergence
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top top",
-          end: () => `+=${window.innerHeight * 2.0}`,
-          pin: true,
-          scrub: 1,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            renderStars(self.progress);
-          },
-        },
-      });
-
-      const isMobile = window.innerWidth < 640;
-      const cols = isMobile ? 2 : Math.min(4, cards.length);
-      const cardWidth = isMobile ? 160 : 240;
-      const cardHeight = isMobile ? 140 : 180;
-      const gap = isMobile ? 16 : 28;
-
-      cards.forEach((card, i) => {
-        const col = i % cols;
-        const row = Math.floor(i / cols);
-        const totalRows = Math.ceil(cards.length / cols);
-
-        const targetX = (col - (cols - 1) / 2) * (cardWidth + gap);
-        const targetY = (row - (totalRows - 1) / 2) * (cardHeight + gap);
-
-        tl.to(
-          card,
-          {
-            x: targetX,
-            y: targetY,
-            z: 0,
-            rotationX: 0,
-            rotationY: 0,
-            rotationZ: 0,
-            opacity: 1,
-            scale: 1,
-            duration: 80,
-            ease: "power3.out",
-          },
-          0,
-        );
-      });
-
-      tl.to({}, { duration: 1 });
     }, sectionRef);
 
     return () => ctx.revert();
@@ -156,7 +141,7 @@ const InterestsSection = () => {
       </div>
 
       {/* Content Layout */}
-      <div className="relative min-h-screen flex flex-col justify-between py-12 z-10">
+      <div className="relative z-10 flex min-h-[100svh] flex-col justify-between pb-8 pt-20 sm:pb-12">
         <Container className="w-full">
           <SectionHeader
             eyebrow="Interests"
@@ -165,17 +150,20 @@ const InterestsSection = () => {
           />
         </Container>
         {/* 💳 Animation Stage Area */}
-        <div className="w-full flex-grow flex items-center justify-center relative my-auto">
-          <div ref={cardsWrapRef}>
+        <div className="relative my-auto flex w-full flex-grow items-center justify-center px-4 py-6 sm:px-6">
+          <div
+            ref={cardsWrapRef}
+            className="grid w-full max-w-[380px] grid-cols-2 gap-3 sm:max-w-[776px] sm:grid-cols-3 sm:gap-5 lg:gap-7"
+          >
             {interests.map((item) => (
               <div
                 key={item.name}
-                className="absolute w-1/3 sm:w-[240px] h-[140px] sm:h-[180px] origin-center will-change-transform group"
+                className="group h-[clamp(108px,17svh,140px)] w-full origin-center will-change-transform sm:h-[clamp(130px,23svh,180px)]"
               >
                 {/* Neon Outer Border Container */}
                 <div className="relative w-full h-full rounded-2xl p-[1px] bg-gradient-to-b from-neutral-800 via-neutral-900 to-neutral-950 group-hover:from-indigo-500 group-hover:via-purple-500 group-hover:to-cyan-400 transition-all duration-500 shadow-2xl group-hover:shadow-[0_0_30px_rgba(99,102,241,0.25)]">
                   {/* Glass Inside Body */}
-                  <div className="w-full h-full rounded-[15px] bg-neutral group-hover:bg-neutral-950/95 backdrop-blur-xl flex flex-col items-center justify-center gap-4 transition-all duration-300 overflow-hidden relative">
+                  <div className="w-full h-full rounded-[15px] bg-neutral group-hover:bg-neutral-950/95 backdrop-blur-xl flex flex-col items-center justify-center gap-2 px-3 transition-all duration-300 overflow-hidden relative sm:gap-4 sm:px-4">
                     {/* Corner Minimal Dot Decor */}
                     <div className="absolute top-2.5 right-2.5 w-1 h-1 rounded-full bg-neutral-800 group-hover:bg-indigo-400 transition-colors duration-300" />
 
@@ -183,18 +171,18 @@ const InterestsSection = () => {
                     <div className="absolute -bottom-8 -right-8 w-20 h-20 rounded-full bg-indigo-500/10 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
                     {/* 3D Floating Icon wrapper */}
-                    <div className=" rounded-xl bg-neutral-950/60 border border-neutral-800/80 group-hover:border-neutral-700/60 group-hover:bg-neutral-900/60 shadow-inner group-hover:scale-110 group-hover:-translate-y-1 transition-all duration-300 ease-out shrink-0">
+                    <div className="min-h-0 w-full rounded-xl bg-neutral-950/60 border border-neutral-800/80 group-hover:border-neutral-700/60 group-hover:bg-neutral-900/60 shadow-inner group-hover:scale-110 group-hover:-translate-y-1 transition-all duration-300 ease-out">
                       <img
                         src={item.icon}
                         alt={item.name}
-                        className="rounded-xl w-52 h-24 filter drop-shadow-[0_4px_6px_rgba(0,0,0,0.5)]"
+                        className="h-[clamp(56px,9.5svh,84px)] sm:h-[clamp(72px,12svh,96px)] w-full rounded-xl object-cover object-top filter drop-shadow-[0_4px_6px_rgba(0,0,0,0.5)]"
                         loading="lazy"
                       />
                     </div>
 
                     {/* Text Element */}
                     <div className="text-center">
-                      <h3 className="text-xs sm:text-sm font-semibold tracking-wide text-neutral-400 group-hover:text-white transition-colors duration-300 uppercase">
+                      <h3 className="text-[11px] font-semibold tracking-wide sm:text-sm text-neutral-400 group-hover:text-white transition-colors duration-300 uppercase">
                         {item.name}
                       </h3>
                     </div>
@@ -204,7 +192,6 @@ const InterestsSection = () => {
             ))}
           </div>
         </div>
-        <div className="h-4" />
       </div>
     </section>
   );
