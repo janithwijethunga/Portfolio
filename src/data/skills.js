@@ -1,4 +1,4 @@
-import { SiExpress, SiFirebase, SiNextdotjs, SiTypescript } from "react-icons/si";
+import { SiExpress, SiFirebase, SiGithub, SiNextdotjs, SiTypescript } from "react-icons/si";
 
 export const skills = [
   { name: "React", icon: "https://res.cloudinary.com/dksfpirc6/image/upload/v1771136056/reacticon_kdxh9i.webp" },
@@ -10,8 +10,7 @@ export const skills = [
   { name: "Java", icon: "https://res.cloudinary.com/dksfpirc6/image/upload/v1771135544/java_xoffoj.webp" },
   { name: "Figma", icon: "https://res.cloudinary.com/dksfpirc6/image/upload/v1771135541/figma_bvdtpj.webp" },
   { name: "MongoDB", icon: "https://res.cloudinary.com/dksfpirc6/image/upload/v1771135552/mongodb_n6jvha.webp" },
-  { name: "GitHub", icon: "https://res.cloudinary.com/dksfpirc6/image/upload/v1771135549/github_maopq6.webp" },
-  { name: "Next.js", Icon: SiNextdotjs, color: "#ffffff" },
+  { name: "GitHub", Icon: SiGithub, color: "#ffffff" },  { name: "Next.js", Icon: SiNextdotjs, color: "#ffffff" },
   { name: "TypeScript", Icon: SiTypescript, color: "#3178c6" },
   { name: "Express.js", Icon: SiExpress, color: "#ffffff" },
   { name: "Firebase", Icon: SiFirebase, color: "#ffca28" },
