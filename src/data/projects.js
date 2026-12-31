@@ -17,7 +17,7 @@ export const PROJECT_CATEGORIES = [
           "Jobright is a high-performance, full-stack job application tracker and career pipeline manager built to streamline the job search with an interactive drag-and-drop Kanban interface, secure authentication, and cloud-native document vaulting.",
         tech: [
           "Next.js",
-          "MongoDB",
+          "Firestore",
           "Better-Auth",
           "Tailwind CSS",
           "Cloudinary",

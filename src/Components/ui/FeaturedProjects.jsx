@@ -15,7 +15,7 @@ const featured = [
     label: "Full-stack web app",
     summary:
       "A job application tracker with a drag-and-drop Kanban board, secure sign-in and resume file storage.",
-    tech: ["Next.js", "TypeScript", "MongoDB", "Better-Auth", "Cloudinary"],
+    tech: ["Next.js", "TypeScript", "Firestore", "Better-Auth", "Cloudinary"],
     imagePosition: "object-top",
   },
   {
